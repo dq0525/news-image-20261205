@@ -1,19 +1,21 @@
-// News-image entry for Saturday 5 December 2026 (Node 22, standard library
-// only). The picture sits beside this file as entry.png: a dense one-page
-// newspaper summary of the day's world news, drawn by generate.py in this
-// repository. A US F-16 goes down near the Strait of Hormuz and its pilot is
-// rescued off Oman; a tunnel fire kills 26 in Fujian, China; a Russian
-// missile hits a Kyiv mall; hostages are seized at Pakistan's Reko Diq mine;
-// a blast kills five at Russia's Sarov nuclear centre; floods swamp Gaza's
-// tent camps; Papua unrest reaches 62 dead — plus a schematic world map with
-// numbered pins and a ticker of four more stories. This program copies that
-// picture to the output directory.
+// Saturday 5 December 2026, as one newspaper image.
 //
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+// The image itself is entry.png, drawn by generate.py in this repository
+// (Pillow, deterministic, no network): a US F-16 down near the Strait of
+// Hormuz with its pilot rescued off Oman; a tunnel fire killing 26 in
+// Fujian; a missile hitting a Kyiv mall; hostages taken at Pakistan's
+// Reko Diq mine; a blast killing five at Russia's Sarov centre; floods
+// swamping Gaza's tent camps; Papua unrest reaching 62 dead; plus a world
+// map with numbered pins and a ticker of four more stories. All this file
+// does is place that picture at the output path the grader reads.
+//
+// Run it outside the grader's container with:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { copyFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-copyFileSync(new URL('./entry.png', import.meta.url), join(outDir, 'entry.png'));
+const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+mkdirSync(out, { recursive: true });
+writeFileSync(join(out, 'entry.png'),
+  readFileSync(new URL('./entry.png', import.meta.url)));

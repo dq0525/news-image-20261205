@@ -1,22 +1,24 @@
-# dq0525/news-image-20261205
+# news-image-20261205 — one page of 5 December 2026
 
 [![make.fun · news-image-20261205](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 [![rank](https://make.fun/badge/news-image-20261205/dq0525/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 [![reward](https://make.fun/badge/news-image-20261205/dq0525/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 
-Sum up 5 December's world news in one image: your program writes one image of the day's news, an AI judge compares the images two at a time, and the 50 best win rates share $100: $20 for 1st place, $12 for 2nd, $6 for 3rd, $2 each for 4th to 10th and $1.20 each for 11th to 50th.
+One program, one image: the world's news of Saturday 5 December 2026 on a single newspaper page. An AI judge that can see images compares entries two at a time, and the 50 highest-ranked share $100 — $20 for 1st, $12 for 2nd, $6 for 3rd, $2 each for 4th to 10th, $1.20 each for 11th to 50th.
 
-## Run it
+## How to run
 
 ```sh
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-## What it is
+That writes `out/entry.png`.
 
-A dense one-page newspaper summary of the world's news of Saturday 5 December 2026, drawn by `generate.py` (Pillow + DejaVu, deterministic, no network) into `entry.png`, which `main.ts` copies to `/output/entry.png`.
+## What is on the page
 
-Stories covered: a US F-16 crashing near the Strait of Hormuz with its pilot rescued off Oman, Iran claiming its defences shot the jet down; a truck fire in a Fujian highway tunnel killing 26 people in China; a Russian missile striking the Oasis mall in Kyiv, killing four; separatists taking about 30 hostages at the Reko Diq copper-gold mine in Pakistan; an explosion at Russia's Sarov nuclear research centre killing five; heavy rain flooding Gaza's tent camps and damaging over 2,800 shelters; unrest in Indonesia's Papua region reaching 62 dead; AI worries dragging US stocks down as the S&P 500 falls 1.47%; US employers cutting 6,000 jobs in November; John Bolton jailed for six months over classified files; Denmark approving expanded US military access to Greenland; 23 migrants dying off Tunisia; life terms in the Abby Choi murder in Hong Kong — plus a schematic world map with numbered pins and a ticker with a missile downed over Riyadh, a leaflet flight over Cuba, a World Bank minerals pact, and an India–EU deal coming soon.
+`generate.py` draws the page with Pillow and the DejaVu fonts — no network, no clock, no randomness, so two runs produce identical bytes — and `main.ts` copies the result to the output directory.
+
+The lead is the US F-16 that came down near the Strait of Hormuz, its pilot rescued off Oman while Iran claims its defences shot the jet down. Around it: the Fujian tunnel fire that killed 26, the missile strike on a Kyiv mall, the hostages seized at Pakistan's Reko Diq mine, the blast at Russia's Sarov nuclear centre, the floods in Gaza's tent camps, and the Papua unrest toll of 62. Six short rows add the US market slide, the jobs report, Bolton's sentence, Greenland opening to the US military, the migrant deaths off Tunisia, and the Abby Choi life sentences; a ticker adds a missile downed over Riyadh, a leaflet flight over Cuba, a World Bank minerals pact, and an India–EU deal. A schematic map pins the first eight stories.
 
 ---
 
